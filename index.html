@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ruhe</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ruhe">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+:root{--bg:#000;--fg:#f2f2f0;--dim:#91918c;--line:#2a2a28;--field:#161615;color-scheme:dark}
+:root[data-theme=light]{--bg:#f4f4f1;--fg:#171716;--dim:#686863;--line:#d6d6d0;--field:#fff;color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;background:var(--bg);color:var(--fg)}
+body{font-family:-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--dim);outline-offset:3px;border-radius:4px}
+.view{min-height:100dvh;max-width:560px;margin:auto;display:flex;flex-direction:column;
+padding:calc(env(safe-area-inset-top) + 40px) 32px calc(env(safe-area-inset-bottom) + 20px)}
+#home{-webkit-user-select:none;user-select:none}
+#time{font-size:64px;line-height:1;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#date,#weather{color:var(--dim);font-size:17px;margin-top:10px;display:block}
+#weather{min-height:44px;margin-top:0;align-self:flex-start}.center #weather{align-self:center}.right #weather{align-self:flex-end}
+#focus{width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0;margin-top:24px;font-size:17px;outline-offset:0}
+::placeholder{color:var(--dim);opacity:1}
+#apps{list-style:none;padding:0;margin:auto 0;padding-block:32px}
+#apps button{width:100%;min-height:48px;padding:7px 0;font-size:var(--size,28px);line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}
+#apps button:active{opacity:.4}
+.center{text-align:center}.center input{text-align:center}.right{text-align:right}.right input{text-align:right}
+#open{align-self:center;color:var(--dim);font-size:15px;min-height:44px;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+h1{font-size:28px;font-weight:600}
+h2{font-size:17px;font-weight:600;margin:36px 0 8px}
+.act{min-height:44px;padding:0 4px;font-weight:600}
+.row{display:flex;align-items:center;gap:8px;min-height:52px;border-bottom:1px solid var(--line)}
+.row>label,.row>.name{flex:1;min-width:0;overflow-wrap:anywhere}
+.row .name{min-height:44px;text-align:left}
+.ico{width:44px;height:44px;text-align:center;font-size:18px;flex:none}
+.ico:disabled{opacity:.25}
+select{background:var(--field);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--fg)}
+.text{display:block;width:100%;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:16px;margin:6px 0 14px}
+.hint{color:var(--dim);font-size:15px;line-height:1.45;margin:8px 0 12px}
+.btn{border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;margin:0 8px 8px 0}
+#msg{position:fixed;left:24px;right:24px;bottom:calc(env(safe-area-inset-bottom) + 24px);max-width:512px;margin:auto;background:var(--fg);color:var(--bg);padding:14px 16px;border-radius:10px;font-size:15px;line-height:1.4}
+</style>
+</head>
+<body>
+<main class="view" id="home">
+  <div id="time"></div><span id="date"></span><button id="weather" aria-live="polite" hidden></button>
+  <input id="focus" aria-label="Heute wichtig" placeholder="Heute wichtig" autocomplete="off" enterkeyhint="done" hidden>
+  <ul id="apps"></ul>
+  <button id="open">Anpassen</button>
+</main>
+<main class="view" id="settings" hidden>
+  <header><h1>Anpassen</h1><button class="act" id="done">Fertig</button></header>
+  <h2>Deine Apps</h2><div id="list"></div>
+  <form id="form">
+    <h2 id="formtitle">App hinzufügen</h2>
+    <label id="picklabel">Vorlage<select class="text" id="pick"></select></label>
+    <label>Name<input class="text" id="name" autocomplete="off" maxlength="40" required></label>
+    <label><span id="urllabel">Link</span><input class="text" id="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required></label>
+    <p class="hint" id="kindhint"></p>
+    <button class="btn" type="submit" id="save">Hinzufügen</button><button class="btn" type="button" id="test">Testen</button><button class="btn" type="button" id="cancel" hidden>Abbrechen</button>
+  </form>
+  <h2>Anzeige</h2>
+  <div class="row"><label for="theme">Farben</label><select id="theme"><option value="auto">Automatisch</option><option value="dark">Schwarz</option><option value="light">Hell</option></select></div>
+  <div class="row"><label for="align">Ausrichtung</label><select id="align"><option value="left">Links</option><option value="center">Mitte</option><option value="right">Rechts</option></select></div>
+  <div class="row"><label for="size">Schriftgröße</label><select id="size"><option value="22">Klein</option><option value="28">Mittel</option><option value="34">Groß</option></select></div>
+  <div class="row"><label for="showFocus">Zeile „Heute wichtig“</label><input type="checkbox" id="showFocus"></div>
+  <div class="row"><label for="showWeather">Wetter</label><input type="checkbox" id="showWeather"></div>
+  <p class="hint">Für das Wetter wird Dein ungefährer Standort (auf rund 10 km gerundet) an open-meteo.com gesendet. Der Ort wird gemerkt. Bist Du woanders, tippe auf der Startseite auf das Wetter. Alles andere bleibt auf diesem Gerät.</p>
+  <h2>Sicherung</h2>
+  <p class="hint">Speichert Deine App-Liste und Einstellungen als Datei.</p>
+  <button class="btn" id="export">Sichern</button><button class="btn" id="import">Wiederherstellen</button>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</main>
+<div id="msg" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id), KEY='ruhe.v1';
+const CATALOG=[['Nachrichten','sms:'],['WhatsApp','whatsapp://'],['Signal','sgnl://'],['Telegram','tg://'],['Threema','threema://'],['Mail','message://'],['Kalender','calshow://'],['Erinnerungen','x-apple-reminderkit://'],['Notizen','mobilenotes://'],['Fotos','photos-redirect://'],['Karten','maps://'],['Google Maps','comgooglemaps://'],['Musik','music://'],['Podcasts','podcasts://'],['Spotify','spotify://'],['YouTube','youtube://'],['Bücher','ibooks://'],['Wallet','shoebox://'],['FaceTime','facetime://'],['Kurzbefehle','shortcuts://'],['Instagram','instagram://']];
+const DEF={apps:[['WhatsApp','whatsapp://'],['Instagram','instagram://'],['Kamera','shortcuts://run-shortcut?name=Kamera'],['Lightroom','shortcuts://run-shortcut?name=Lightroom']].map(([name,url])=>({name,url})),theme:'auto',align:'left',size:'28',showFocus:true,showWeather:true,focus:{day:'',text:''}};
+const OPT={theme:['auto','dark','light'],align:['left','center','right'],size:['22','28','34']};
+function safeUrl(u){u=String(u).trim();return /^[a-z][a-z0-9+.-]*:/i.test(u)&&!/^(javascript|data|vbscript|blob|file):/i.test(u)?u:null}
+function clean(o){const s=structuredClone(DEF);if(!o||typeof o!=='object')return s;
+  if(Array.isArray(o.apps))s.apps=o.apps.filter(a=>a&&typeof a.name==='string'&&a.name.trim()&&safeUrl(a.url)).map(a=>({name:a.name.slice(0,40),url:safeUrl(a.url)}));
+  for(const k in OPT)if(OPT[k].includes(o[k]))s[k]=o[k];
+  for(const k of['showFocus','showWeather'])if(typeof o[k]==='boolean')s[k]=o[k];
+  if(o.focus&&typeof o.focus.text==='string')s.focus={day:String(o.focus.day),text:o.focus.text};return s}
+let S;try{S=clean(JSON.parse(localStorage.getItem(KEY)))}catch{S=clean()}
+let mt;function msg(t){$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,5000)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{msg('Konnte nicht gespeichert werden.')}}
+const today=()=>new Date().toDateString();
+function tick(){const d=new Date();$('time').textContent=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+  $('date').textContent=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  if(S.focus.text&&S.focus.day!==today()){S.focus={day:'',text:''};$('focus').value='';save()}}
+function launch(u){const t=setTimeout(()=>{if(!document.hidden)msg('Nichts passiert? Dann ist die App nicht installiert oder der Link stimmt nicht.')},2500);
+  document.addEventListener('visibilitychange',()=>clearTimeout(t),{once:true});location.href=u}
+const mq=matchMedia('(prefers-color-scheme: light)');
+function look(){const light=S.theme==='light'||S.theme==='auto'&&mq.matches;document.documentElement.dataset.theme=light?'light':'dark';
+  document.querySelector('meta[name=theme-color]').content=light?'#f4f4f1':'#000000'}
+mq.addEventListener('change',look);
+function render(){look();$('home').className='view '+S.align;$('home').style.setProperty('--size',S.size+'px');
+  $('focus').hidden=!S.showFocus;$('focus').value=S.focus.text;$('weather').hidden=!S.showWeather;
+  $('apps').replaceChildren(...S.apps.map(a=>{const l=document.createElement('li'),b=document.createElement('button');b.textContent=a.name;b.onclick=()=>launch(a.url);l.append(b);return l}));
+  $('list').replaceChildren(...S.apps.map((a,i)=>{const r=document.createElement('div');r.className='row';
+    const mk=(t,l,f,c='ico')=>{const b=document.createElement('button');b.className=c;b.textContent=t;b.setAttribute('aria-label',l);b.onclick=f;r.append(b);return b};
+    mk(a.name,a.name+' bearbeiten',()=>edit(i),'name');
+    mk('↑',a.name+' nach oben',()=>move(i,-1)).disabled=!i;mk('↓',a.name+' nach unten',()=>move(i,1)).disabled=i===S.apps.length-1;
+    mk('×',a.name+' entfernen',()=>{S.apps.splice(i,1);commit();edit(null)});return r}));
+  for(const k in OPT)$(k).value=S[k];for(const k of['showFocus','showWeather'])$(k).checked=S[k];tick()}
+function commit(){save();render()}
+function move(i,d){[S.apps[i],S.apps[i+d]]=[S.apps[i+d],S.apps[i]];commit();edit(null)}
+let editing=null;
+$('pick').append(...[['Vorlage wählen …',''],...CATALOG,['Andere App (über Kurzbefehl)','@sc'],['Person anrufen','@tel'],['Webseite','@web']].map(c=>new Option(c[0],c[1])));
+const KIND={'@sc':['Name des Kurzbefehls','So geht jede App: In „Kurzbefehle“ einen neuen Kurzbefehl mit der Aktion „App öffnen“ anlegen. Seinen Namen hier genau so eintragen.'],'@tel':['Telefonnummer',''],'@web':['Adresse','']};
+function kind(){const k=KIND[$('pick').value];$('urllabel').textContent=k?k[0]:'Link';$('kindhint').textContent=k?k[1]:''}
+$('pick').onchange=()=>{const v=$('pick').value;kind();if(KIND[v]){$('name').value='';$('url').value=''}else if(v){$('name').value=$('pick').selectedOptions[0].text;$('url').value=v}};
+function formUrl(){const v=$('url').value.trim(),k=$('pick').value;if(!v)return null;
+  if(k==='@sc')return'shortcuts://run-shortcut?name='+encodeURIComponent(v);
+  if(k==='@tel')return'tel:'+v.replace(/[^\d+*#]/g,'').replace(/#/g,'%23');
+  if(k==='@web'&&!/^https?:/i.test(v))return'https://'+v;return safeUrl(v)}
+function edit(i){editing=i;const a=i===null?null:S.apps[i];$('pick').value='';kind();$('picklabel').hidden=!!a;$('name').value=a?a.name:'';$('url').value=a?a.url:'';
+  $('formtitle').textContent=a?'App bearbeiten':'App hinzufügen';$('save').textContent=a?'Übernehmen':'Hinzufügen';$('cancel').hidden=!a;if(a)$('form').scrollIntoView()}
+$('form').onsubmit=e=>{e.preventDefault();const u=formUrl(),n=$('name').value.trim();if(!n||!u)return msg('Der Link braucht einen Anfang wie whatsapp:// oder https://');
+  const was=editing!==null;if(was)S.apps[editing]={name:n,url:u};else S.apps.push({name:n,url:u});commit();edit(null);msg(n+(was?' geändert':' hinzugefügt'))};
+$('test').onclick=()=>{const u=formUrl();u?launch(u):msg('Bitte zuerst einen gültigen Link eintragen.')};
+$('cancel').onclick=()=>edit(null);
+function show(s){$('home').hidden=s;$('settings').hidden=!s;scrollTo(0,0)}
+$('open').onclick=()=>show(true);$('done').onclick=()=>{edit(null);show(false)};
+$('focus').oninput=()=>{S.focus={day:today(),text:$('focus').value};save()};$('focus').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+for(const k in OPT)$(k).onchange=()=>{S[k]=$(k).value;commit()};
+$('showFocus').onchange=()=>{S.showFocus=$('showFocus').checked;commit()};
+$('showWeather').onchange=()=>{S.showWeather=$('showWeather').checked;commit();last=0;weather(true)};
+const WX=c=>c===0?'klar':c<3?'leicht bewölkt':c===3?'bedeckt':c<50?'Nebel':c<60?'Nieselregen':c<70?'Regen':c<80?'Schnee':c<83?'Schauer':c<87?'Schneeschauer':'Gewitter';
+let last=0;
+const POS='ruhe.ort';
+const fail=t=>{last=0;$('weather').textContent=t};
+async function loadWeather(la,lo){try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`);if(!r.ok)throw 0;const j=await r.json();
+    $('weather').textContent=`${Math.round(j.current.temperature_2m)}°, ${WX(j.current.weather_code)} (${Math.round(j.daily.temperature_2m_min[0])}° bis ${Math.round(j.daily.temperature_2m_max[0])}°)`}catch{fail('Wetter gerade nicht verfügbar')}}
+// Standort wird gemerkt, damit iOS nicht jedes Mal fragt; Antippen (locate) bestimmt ihn neu.
+function weather(locate){if(!S.showWeather||!locate&&Date.now()-last<18e5)return;last=Date.now();
+  if(locate||!$('weather').textContent)$('weather').textContent='Wetter wird geladen …';
+  let p=null;try{p=JSON.parse(localStorage.getItem(POS))}catch{}
+  if(!locate&&Array.isArray(p)&&p.length===2&&p.every(Number.isFinite))return loadWeather(p[0],p[1]);
+  if(!navigator.geolocation)return fail('Standort nicht verfügbar');
+  navigator.geolocation.getCurrentPosition(g=>{const q=[+g.coords.latitude.toFixed(1),+g.coords.longitude.toFixed(1)];try{localStorage.setItem(POS,JSON.stringify(q))}catch{}loadWeather(q[0],q[1])},()=>fail('Standort nicht freigegeben, zum Wiederholen tippen'),{maximumAge:6e5,timeout:15000})}
+$('weather').onclick=()=>weather(true);
+$('export').onclick=async()=>{const f=new File([JSON.stringify(S,null,2)],'ruhe-sicherung.json',{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!=='AbortError')msg('Sichern hat nicht geklappt.')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4)};
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const o=JSON.parse(await f.text());if(!o||!Array.isArray(o.apps))throw 0;S=clean(o);commit();msg('Wiederhergestellt')}catch{msg('Diese Datei ist keine gültige Sicherung.')}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();weather()}});
+setInterval(tick,1000);render();edit(null);weather();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
