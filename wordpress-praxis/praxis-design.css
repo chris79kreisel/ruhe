@@ -1,0 +1,244 @@
+/* Praxis-Design für das Theme Infinix (1.0.6)
+   Einfügen: Design > Website-Editor > Stile > Zusätzliches CSS
+   Rückgängig machen: diesen Block wieder löschen. */
+
+/* 1. Farben: hier zentral änderbar */
+:root {
+  --praxis-dunkel: #17494a;
+  --praxis-gruen: #1f7468;
+  --praxis-mint: #80c2b2;
+  --praxis-hell: #eef6f3;
+  --praxis-text: #34474a;
+  --praxis-radius: 18px;
+}
+
+/* 2. Schrift und Lesbarkeit */
+html body {
+  color: var(--praxis-text);
+  font-size: 17px;
+  line-height: 1.7;
+}
+html body main h1, html body main h2, html body main h3, html body main h4 {
+  color: var(--praxis-dunkel) !important;
+  font-family: "Poppins", "Roboto", sans-serif;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+html body main p, html body main li, html body main td { color: var(--praxis-text); }
+html body main .entry-content a:not(.wp-element-button) {
+  color: var(--praxis-gruen);
+  text-underline-offset: 3px;
+}
+html body a:focus-visible, html body button:focus-visible, html body input:focus-visible {
+  outline: 3px solid var(--praxis-mint);
+  outline-offset: 3px;
+}
+html body main .wp-block-image img, html body main .wp-block-media-text__media img {
+  border-radius: var(--praxis-radius);
+}
+html body main .wp-block-separator {
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  border-top: 1px solid #d5e5e0;
+  background: none;
+}
+html body main .wp-block-quote {
+  border: 0;
+  border-radius: var(--praxis-radius);
+  background: var(--praxis-hell);
+  padding: 24px 28px;
+}
+html body main .wp-block-quote p, html body main .wp-block-quote em {
+  color: var(--praxis-dunkel);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+/* 3. Buttons */
+html body .drflex-button-wrapper a { text-decoration: none !important; }
+html body .drflex-button {
+  display: inline-block;
+  background-color: var(--praxis-gruen) !important;
+  padding: 13px 26px !important;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background-color .2s;
+}
+html body .drflex-button:hover { background-color: var(--praxis-dunkel) !important; }
+html body .wp-element-button, html body input[type=submit] {
+  background-color: var(--praxis-gruen) !important;
+  color: #fff !important;
+}
+
+/* 4. Kontaktleiste oben */
+html body .wp-header-top { background: var(--praxis-hell); }
+html body .wp-header-top > .wp-block-group {
+  background: none !important;
+  max-width: 1170px;
+  padding: 8px 0 !important;
+}
+html body .wp-header-top p, html body .wp-header-top p a { color: var(--praxis-dunkel) !important; }
+html body .wp-header-top .drflex-button { padding: 9px 20px !important; font-size: 15px; }
+html body .wp-header-top .wp-block-search__input { padding: 6px 14px 6px 18px; border-color: #c9ddd7; }
+html body .wp-header-top .wp-block-search__button { padding: 6px 16px; font-size: 15px; }
+
+/* 5. Logo und Menü */
+html body header .wp-block-site-logo img { width: 68px; height: 68px; }
+html body header .wp-block-site-title {
+  font-family: "Poppins", "Roboto", sans-serif;
+  font-size: 25px !important;
+  font-weight: 600;
+  line-height: 1.2;
+}
+html body header .wp-block-site-title a { color: var(--praxis-dunkel) !important; }
+html body header .wp-block-navigation-item__content { color: var(--praxis-dunkel) !important; font-size: 16px; }
+html body header .wp-block-navigation-item__content:hover,
+html body header .current-menu-item > .wp-block-navigation-item__content { color: var(--praxis-gruen) !important; }
+html body header .wp-block-navigation__submenu-icon,
+html body header .wp-block-navigation__responsive-container-open { color: var(--praxis-dunkel); }
+html body header .wp-block-group:has(> .wp-block-site-logo) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+html body header .wp-block-group:has(> .wp-block-site-logo) > * { margin: 0 !important; }
+html body header .wp-block-group:has(> .wp-block-group > .wp-block-site-logo) { padding: 0 !important; }
+html body header .wp-block-group:has(> .wp-block-navigation) { border: 0 !important; margin: 0 !important; }
+html body header .alignwide:has(> .wp-block-group > .wp-block-navigation) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1170px;
+  padding: 14px 0 !important;
+}
+html body header .alignwide:has(> .wp-block-group > .wp-block-navigation) > * {
+  margin: 0 !important;
+  max-width: none;
+  width: auto;
+}
+html body header .wp-block-group:has(> .wp-block-site-logo) { padding: 0 !important; }
+
+/* 6. Startseite */
+html body.home main { padding-top: 12px !important; }
+html body.home main .entry-content > * { max-width: 1170px !important; }
+html body.home main .entry-content > hr { display: none; }
+html body.home main .metaslider { border-radius: var(--praxis-radius); overflow: hidden; }
+html body.home main .metaslider .flex-direction-nav a { opacity: .75; }
+html body.home main .entry-content > h2 { margin-top: 44px; font-size: clamp(1.9rem, 4vw, 2.8rem) !important; }
+html body.home main .entry-content > p:empty { display: none; }
+html body.home main .wp-block-media-text { margin-block: 40px; }
+html body.home main .has-media-on-the-right .wp-block-media-text__content { padding-left: 0; }
+
+/* Neuigkeiten als Karte */
+html body.home main .wp-block-latest-posts { padding: 0; margin-block: 56px 0; }
+html body.home main .wp-block-latest-posts > li {
+  background: var(--praxis-hell);
+  border-radius: var(--praxis-radius);
+  padding: clamp(24px, 4vw, 44px);
+  display: flow-root;
+}
+html body.home main .wp-block-latest-posts__post-title {
+  color: var(--praxis-dunkel) !important;
+  font-family: "Poppins", "Roboto", sans-serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none !important;
+}
+html body.home main .wp-block-latest-posts__post-date { color: #4d6366; font-size: 15px; }
+html body.home main .wp-block-latest-posts__post-full-content strong { font-weight: 400; }
+html body.home main .wp-block-latest-posts__post-full-content figure { margin: 20px 0 0; text-align: left; }
+
+html body.home main .entry-content > .drflex-button-wrapper { margin-block: 40px !important; text-align: center; }
+
+/* Drei Bereiche und die unteren drei Spalten als Karten */
+html body.home main .entry-content > .wp-block-columns { gap: 24px; margin-block: 24px 0; }
+html body.home main .entry-content > .wp-block-columns > .wp-block-column {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #d5e5e0;
+  border-radius: var(--praxis-radius);
+  padding: 26px;
+  overflow: hidden;
+}
+html body.home main .wp-block-column > h3 {
+  margin: 0 0 14px !important;
+  font-size: 1.5rem;
+  text-align: left;
+}
+html body.home main .wp-block-column > p { margin: 0 0 8px; }
+html body.home main .wp-block-column > figure { order: -1; margin: -26px -26px 22px !important; }
+html body.home main .wp-block-column > figure a { display: block; }
+html body.home main .wp-block-column > figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Terminbereich */
+html body.home main .entry-content > .wp-block-columns + hr + p { margin-top: 64px; }
+html body.home main .wp-block-media-text:not(.has-media-on-the-right) {
+  background: var(--praxis-dunkel);
+  border-radius: var(--praxis-radius);
+  overflow: hidden;
+  margin-block: 24px 16px;
+}
+html body.home main .wp-block-media-text:not(.has-media-on-the-right) .wp-block-media-text__media { align-self: stretch; }
+html body.home main .wp-block-media-text:not(.has-media-on-the-right) img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+html body.home main .wp-block-media-text:not(.has-media-on-the-right) .wp-block-media-text__content { padding: clamp(28px, 4vw, 56px); }
+html body.home main .wp-block-media-text:not(.has-media-on-the-right) h4,
+html body.home main .wp-block-media-text:not(.has-media-on-the-right) p { color: #fff !important; }
+html body.home main .wp-block-media-text:not(.has-media-on-the-right) hr { border-color: rgba(255, 255, 255, .3); }
+
+/* 7. Fußbereich */
+html body footer .footer { background: var(--praxis-dunkel) !important; border: 0 !important; }
+html body footer .footer-widgets { padding-top: 0 !important; padding-bottom: 40px !important; }
+html body footer .footer, html body footer h2, html body footer p, html body footer li, html body footer .sep, html body footer .site-info p, html body footer a { color: #fff !important; }
+html body footer ul { list-style: none; padding: 0; }
+html body footer li { padding: 5px 0; }
+html body footer iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border-radius: var(--praxis-radius);
+}
+html body footer .drflex-button { background-color: #fff !important; color: var(--praxis-dunkel) !important; }
+html body footer .drflex-button:hover { background-color: var(--praxis-mint) !important; }
+html body footer .site-generator { border-top: 1px solid rgba(255, 255, 255, .2) !important; }
+
+/* 8. Tablet und Handy */
+@media (max-width: 781px) {
+  html body .wp-header-top .wp-block-columns { gap: 8px; }
+  html body .wp-header-top .wp-block-search { display: none; }
+  html body header .wp-block-site-logo img { width: 52px; height: 52px; }
+  html body header .wp-block-site-title { font-size: 19px !important; text-align: left !important; }
+  html body header .wp-block-site-logo { flex: none; }
+  html body.home main .metaslider .slides img { height: 230px !important; object-fit: cover; }
+  html body.home main .has-media-on-the-right .wp-block-media-text__content { padding: 24px 0 0; }
+  html body.home main .entry-content > .wp-block-columns > .wp-block-column { flex-basis: 100% !important; }
+}
+@media (min-width: 782px) {
+  html body .wp-header-top .wp-block-columns > .wp-block-column { flex: 0 1 auto !important; }
+  html body .wp-header-top .wp-block-columns { justify-content: space-between; gap: 20px; }
+  html body.home main .wp-block-latest-posts__post-full-content figure { margin: 0; }
+  html body.home main .wp-block-latest-posts > li:has(figure) { position: relative; padding-right: 300px; min-height: 330px; box-sizing: border-box; }
+  html body.home main .wp-block-latest-posts > li figure:first-of-type { position: absolute; top: 28px; right: 36px; width: 206px; }
+}
+@media (min-width: 1100px) {
+  html body .wp-header-top .wp-block-column:first-child .wp-block-group { flex-wrap: nowrap; justify-content: flex-start; }
+  html body .wp-header-top .wp-block-column:first-child p { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body a, html body .drflex-button { transition: none; }
+}
